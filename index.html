@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrowN´Joy🍫✨</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- ESTILOS GENERALES ---------- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Quicksand", sans-serif;
+      background: radial-gradient(circle at top, #f8e6b5, #d9a76c, #a56a3f);
+      color: #3b230c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    header img {
+      width: 400px;
+      margin-top: 70px;
+      animation: float 3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+
+    /* ---------- TEXTO PRINCIPAL ---------- */
+    .intro {
+      font-family: "Pacifico", cursive;
+      font-size: 1.8rem;
+      margin-top: 25px;
+      color: #5b3611;
+      text-shadow: 2px 2px 3px rgba(255, 230, 180, 0.8);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- FRASE ---------- */
+    .phrase {
+      margin-top: 50px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      opacity: 0;
+      max-width: 700px;
+      line-height: 1.7;
+      transition: opacity 1s ease, transform 1s ease;
+      padding: 20px 25px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.45);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      color: #4b2a0e;
+      backdrop-filter: blur(5px);
+    }
+
+    .phrase.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- BOTÓN ---------- */
+    .btn-discover {
+      margin-top: 60px;
+      background: linear-gradient(45deg, #7a4b1e, #b87c3e, #e0b45d);
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-discover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75px;
+      width: 50px;
+      height: 100%;
+      background: rgba(255,255,255,0.6);
+      transform: skewX(-20deg);
+      transition: 0.7s;
+    }
+
+    .btn-discover:hover::before {
+      left: 120%;
+    }
+
+    .btn-discover:disabled {
+      background: #9e7b50;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      margin-top: auto;
+      margin-bottom: 25px;
+    }
+
+    footer a {
+      text-decoration: none;
+      background: linear-gradient(90deg, #7b4f1d, #b87a41);
+      color: white;
+      padding: 14px 30px;
+      border-radius: 35px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer a:hover {
+      transform: scale(1.08);
+      filter: brightness(1.1);
+    }
+
+    /* ---------- DECORACIÓN ---------- */
+    .decoration {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #fff9e1, #ffcf8a);
+      border-radius: 50%;
+      animation: sparkleFloat 7s infinite ease-in;
+      opacity: 0.8;
+    }
+
+    @keyframes sparkleFloat {
+      from { transform: translateY(100vh) scale(0.6); opacity: 0.7; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .star {
+      position: absolute;
+      color: #fff7e0;
+      font-size: 18px;
+      opacity: 0.8;
+      animation: twinkle 4s infinite ease-in-out alternate;
+    }
+
+    @keyframes twinkle {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.3); opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- DECORACIÓN -->
+  <div class="decoration" id="decor"></div>
+
+  <!-- LOGO -->
+  <header>
+    <img src="LogoB.png" alt="Logo Brow & Joy">
+  </header>
+
+  <!-- FRASE PRINCIPAL -->
+  <div class="intro" id="introText">
+    Los brownies de la fortuna dicen esto de ti...
+  </div>
+
+  <!-- FRASE ALEATORIA -->
+  <div class="phrase" id="phraseBox"></div>
+
+  <!-- BOTÓN -->
+  <button class="btn-discover" id="btnDiscover">🍀 Descubrir frase</button>
+
+  <!-- INSTAGRAM -->
+  <footer>
+    <a href="https://www.instagram.com/browandjoy?igsh=YWxncnkxMG41bXdl" target="_blank">
+      💖 Síguenos en Instagram
+    </a>
+  </footer>
+
+  <script>
+    /* ------- TEXTOS ------- */
+    const introText = document.getElementById("introText");
+    const introVariants = [
+      "Los brownies de la fortuna dicen esto de ti...",
+      "Tu brownie de la suerte tiene algo que contarte...",
+      "El dulce destino de hoy dice esto sobre ti...",
+      "Los brownies mágicos susurran este mensaje..."
+    ];
+
+    const phrases = [
+      // Románticas
+      "Un encuentro inesperado cambiará tu corazón.",
+      "Alguien cercano te revelará sentimientos ocultos.",
+      "El amor verdadero llegará cuando menos lo esperes.",
+      "Tu sonrisa atraerá a alguien especial pronto.",
+      "Una amistad se transformará en algo más profundo.",
+      "Hoy alguien recordará lo mucho que te quiere.",
+      "Una carta o mensaje traerá noticias románticas.",
+      "Alguien te admira en silencio; pronto lo sabrás.",
+      "Tu sinceridad atraerá un amor duradero.",
+      "El destino tiene planes amorosos para ti.",
+      // Predicciones
+      "Una oportunidad inesperada abrirá nuevas puertas para ti.",
+      "El cambio que temes traerá grandes recompensas.",
+      "Tu intuición te guiará al camino correcto.",
+      "Lo que parecía un final será un nuevo comienzo.",
+      "Tu creatividad será la clave para superar un obstáculo.",
+      "Confía en tu instinto: está más afinado de lo que crees.",
+      "Algo que perdiste volverá a ti de una forma inesperada.",
+      "Una nueva etapa te invitará a reinventarte.",
+      "Tu luz interior atraerá buenas oportunidades.",
+      "Hoy puede ser el inicio de algo que siempre deseaste.",
+      // Motivacionales
+      "Cree más en ti.",
+      "Tu esfuerzo traerá frutos.",
+      "No te rindas hoy.",
+      "Tu luz es única.",
+      "Mantén la fe en tu proceso.",
+      "Todo mejora cuando tú mejoras.",
+      "Tienes un futuro brillante.",
+      "El universo está a tu favor.",
+      "Mereces lo bueno que viene.",
+      "Tu constancia te hará imparable.",
+      "Te estás convirtiendo en tu mejor versión.",
+      "Sueña sin límites.",
+      "Hazlo con amor.",
+      "Tu perseverancia vencerá el miedo.",
+      "Sé paciente con tus sueños.",
+      "Piensa en grande.",
+      "La vida te prepara para lo que pediste."
+    ];
+
+    const phraseBox = document.getElementById("phraseBox");
+    const btnDiscover = document.getElementById("btnDiscover");
+
+    /* ------- FUNCIONES ------- */
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    btnDiscover.addEventListener("click", () => {
+      // Cambia la frase introductoria
+      introText.textContent = randomItem(introVariants);
+      // Muestra frase aleatoria
+      phraseBox.textContent = randomItem(phrases);
+      phraseBox.classList.add("show");
+
+      // Desactiva botón después de 1 clic
+      btnDiscover.disabled = true;
+      btnDiscover.textContent = "✨ Tu fortuna revelada ✨";
+    });
+
+    /* ------- DECORACIÓN ------- */
+    const decor = document.getElementById("decor");
+
+    // burbujas brillantes
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement("div");
+      s.classList.add("sparkle");
+      s.style.left = Math.random() * 100 + "%";
+      s.style.width = s.style.height = Math.random() * 8 + 4 + "px";
+      s.style.animationDuration = Math.random() * 6 + 5 + "s";
+      s.style.animationDelay = Math.random() * 4 + "s";
+      decor.appendChild(s);
+    }
+
+    // estrellitas decorativas
+    const stars = ["★", "✦", "✧", "❋"];
+    for (let i = 0; i < 15; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.textContent = randomItem(stars);
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      decor.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
